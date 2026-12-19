@@ -1,0 +1,26 @@
+DIALCRSH v1.1 - crash tracker for Worldgroup / MBBS v10
+=======================================================
+
+Nothing to install. DIALCRSH.EXE is a single program that only uses
+files already built into Windows.
+
+Setup
+  Copy DIALCRSH.EXE into C:\BBSV10\DIALCRSH\ (it creates DIALCRSH.DAT on first run)
+
+Use
+  Double-click DIALCRSH.EXE. It reads ..\GALEXCEP.OUT and ..\GALCAT.OUT
+  (the BBS root), adds any new crashes to its history, and opens the report
+  DIALCRSH.HTM in your browser. Run it after a crash, or any time.
+
+Files (all in C:\BBSV10\DIALCRSH)
+  DIALCRSH.EXE   the program
+  DIALCRSH.DAT   crash history (created and updated by the program)
+  DIALCRSH.HTM   the report it writes
+
+Optional, from a command prompt
+  DIALCRSH C:\oldlogs                  scan every *.OUT in a folder
+  DIALCRSH /LIST                       print the summary only
+  DIALCRSH /NOTE GALTCPIP.DLL "text"   note shown next to a culprit
+  DIALCRSH /NOOPEN                     don't open the browser (for nightly events)
+
+src\DIALCRSH.C is the source code, kept for the record.
