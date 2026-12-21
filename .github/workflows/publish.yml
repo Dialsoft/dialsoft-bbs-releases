@@ -5,7 +5,7 @@ name: Publish releases
 on:
   push:
     branches: [main]
-    paths: ['dist/**']
+    paths: ['dist/**', '*/RELEASE_NOTES.md', 'tools/latest.sh']
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,3 +24,15 @@ jobs:
             gh release create "$TAG" "$D$TAG.zip" "$D$TAG-Setup.exe" --target "$GITHUB_SHA" \
               --title "$(cat "$D/title.txt")" --notes-file "$D/notes.md"
           done
+      # Refresh <MOD>/latest.json (newest version + download links) for
+      # dialsoft.com, now that every release above exists. See tools/latest.sh.
+      - name: Update latest.json feeds
+        run: |
+          sh tools/latest.sh
+          if [ -n "$(git status --porcelain -- '*/latest.json')" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git add -- '*/latest.json'
+            git commit -m "Update latest.json feeds"
+            git pull --rebase origin main && git push origin HEAD:main
+          fi
