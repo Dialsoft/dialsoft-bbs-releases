@@ -1,0 +1,102 @@
+DIALTET  Crystal Cascade for The Major BBS v10            Install Guide  v0.1
+==============================================================================
+
+A real-time falling-crystal puzzle game in ANSI.
+By Marc (Dialsoft) and Claude (Anthropic AI).
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).
+- Nothing else.  DIALTET installs no runtimes and no registry entries.
+- Callers need ANSI turned on (any ANSI-BBS terminal; RIP terminals too).
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALTET-v0.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Add DIALTET to a menu (see below) and start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALTET-v0.1.zip into C:\BBSV10, keeping folders.
+3. Add DIALTET to a menu (see below) and start the BBS.
+
+ADD IT TO A MENU
+The BBS only loads a module while a Menu Tree page uses it.  Add a module
+page for "DIALTET Crystal Cascade" (for example under your games menu).
+Menu Magician with the BBS running works well.  The audit trail shows
+DIALTET LOADED at startup.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALTET.DLL   the game
+    DIALTET.MDF   module definition
+    DIALTET.MSG   options and text (the BBS builds DIALTET.MCV from it)
+In C:\BBSV10\DIALTET:
+    DIALTET.TXT   this guide          DIALTET.RLN  release notes
+    DIALUNIN.EXE  uninstaller (installer version only)
+Created by the game on first start (in C:\BBSV10\DIALTET):
+    DIALTET.HSC   hall of fame        DIALTETU.DAT player stats
+    DIALTET.CFG   settings from the setup screens
+    DIALTET.LOG   game log (only if LOGFILE is on)
+
+PLAYING
+    Left / A / J / 4       move left       Right / D / L / 6   move right
+    Up / W / I / 8 / X     turn            Z / Y / 7 / 9       turn back
+    Down / S / K / 2       drop a row      SPACE / 5           slam
+    C / H / 0              hold            P                   pause
+    Q                      quit            R                   redraw
+Modes: Marathon (until the well overflows), Sprint (clear 40 lines,
+fastest time), Timed (best score in 2 minutes).  L picks the start level.
+
+SYSOP SETTINGS
+On the game menu, holders of the CFGKEY key (default SYSOP) see:
+    S  settings page 1: modes, well size, crystal set, speeds, points
+    P  settings page 2: title, colours, looks, access, hall of fame
+    R  wipe the hall of fame
+Changes are saved to DIALTET\DIALTET.CFG and apply to the next game; no
+restart needed.  The same settings have defaults in DIALTET.MSG (CNF
+"DIALTET Crystal Cascade" pages).  Set "Let the setup screens override
+these?" to NO to use only the CNF values.
+
+THE OPTIONS (CNF names)
+Game rules:  MODEMAR MODESPR MODETIM (modes offered), WELLW 8-14,
+WELLH 16-20, PIECES CLASSIC/PLUS/PENTA, RANDOM BAG/PURE, GHOST, HOLD,
+NEXTN 0-3, HARDDROP, LOCKMS, STARTMS, STEPPCT, MINMS, LINESLV, MAXSTART,
+SPRINTLN, TIMEDSEC, PTS1-PTS5, PTSSOFT, PTSHARD, COMBO.
+Look and access:  GAMENAME, THEME JEWEL/NEON/EMBER/MONO, BLOCK
+SOLID/SHADE/BRACKET/GEM, FRAME SINGLE/DOUBLE/BLOCK, DOTS, SHOWHELP,
+COUNTDN, BELL, FPS 5-30, HOLDMSG, IDLEQUIT, PLAYKEY, DAYMAX, TOPN 5-15,
+HOFAFTER, AUDIT, LOGFILE.
+Setup:  CFGKEY, DATADIR (default DIALTET), USEFSD.
+
+SAFETY
+- If DIALTET.MSG doesn't match the DLL (an old file left behind), the
+  game stays off and the audit trail says DIALTET OLD DIALTET.MSG.
+  Install the DIALTET.MSG from the same release.
+- A damaged hall of fame is renamed DIALTET.HSC.BAD and a new one is
+  started (audit trail: DIALTET HOF DAMAGED).
+- Screen updates are sized to each caller's output buffer.
+
+UNINSTALL
+Run C:\BBSV10\DIALTET\DIALUNIN.EXE with the BBS shut down, or delete
+the files listed above.  Remove the menu page.
+
+TESTING
+Every build runs tests/run_tests.sh first: settings and setup screen
+checks, game rules and a 3,000-game fuzz test, hall of fame damage tests,
+key handling on the real module code, and 735 screens replayed on an
+independent terminal emulator.
+
+SOURCES
+The Major BBS v10 module SDK and Developer's Guide (polling routines,
+character interceptor, FSD, files); MBBSEmu (MSG numbering); ECMA-48
+(ANSI) and DEC VT100 cursor keys; RIPscrip 1.54; Marsaglia's xorshift and
+the Fisher-Yates shuffle; CRC-32 from RFC 1952.
+
+CREDITS
+Crystal Cascade (DIALTET) by Marc (Dialsoft) - idea, design and testing -
+and Claude (Anthropic AI) - code, builds and tests.  An original game:
+its title, look, crystal sets and scoring are its own.
