@@ -1,0 +1,128 @@
+DIALARK  Brick Storm for The Major BBS v10           Install Guide  v0.1
+=========================================================================
+
+Brick Storm is a real-time ANSI brick-breaker game: keep the ball in
+play with your paddle, break every brick, catch the power-up capsules.
+16 levels, high score tables, and a sysop settings screen with lots of
+options.  By Marc (Dialsoft) and Claude (Anthropic AI).
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10).
+- Nothing else.  DIALARK installs no runtimes and no registry entries.
+- Callers need ANSI turned on (any ANSI-BBS terminal: SyncTERM, NetRunner,
+  DialComm, mTelnet, RIPterm...).  RIP callers play in the ANSI text
+  screen.  80x24 screen.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALARK-v0.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Add a module page for "DIALARK Brick Storm" in the Menu Tree (the BBS
+   only loads a module that a menu page uses).  If the offline Menu Tree
+   editor does not list it, add the page with Menu Magician while the
+   BBS runs.
+5. Start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALARK-v0.1.zip into C:\BBSV10, keeping folders.
+3. Add the Menu Tree page as in step 4 above, and start the BBS.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALARK.DLL   the module
+    DIALARK.MDF   module definition
+    DIALARK.MSG   options and text (the BBS builds DIALARK.MCV from it)
+In C:\BBSV10\DIALARK (everything else):
+    DIALARK.TXT   this guide          DIALARK.RLN  release notes
+    DIALARK.LVL   the levels (edit to make your own)
+    DIALMRG.EXE   keeps your option edits when you upgrade
+    DIALUNIN.EXE  uninstaller (installer version only)
+Created by the module:
+    DIALARK.HSC   high scores         DIALARK.CFG  settings screen values
+
+CHECK IT LOADED
+The audit trail shows "ARK MODULE LOADED  DIALARK v0.1, levels ...".
+"ARK OLD DIALARK.MSG" means the DIALARK.MSG in C:\BBSV10 is not the one
+from this release: the module stays off (it never crashes the BBS);
+install again.
+
+PLAYING
+Arrows (or A D, J L, 4 6) move the paddle, SPACE or ENTER launches the
+ball and fires the zappers, P pauses, R redraws the screen, Q quits.
+Where the ball lands on the paddle sets its angle.  Capsules:
+    W Wide paddle    S Slow ball     G Glue (SPACE lets go)
+    M Multi-ball     Z Zappers       + Extra paddle
+    F Fireball (smashes through bricks)
+    N Narrow paddle and X Fast ball are bad ones.
+Bricks: coloured = 1 hit, steel = 2, titan = 3, gold walls never break,
+[**] bombs break the bricks around them.
+
+The game sends only the parts of the screen that change, at most FPS
+times a second and never more than the caller's line can take, so it
+plays well on telnet and still works on a modem (lower FPS to 8-10).
+Pages from other users are held off during a game (HOLDMSG).  A game
+pauses by itself when the caller stops pressing keys (IDLESEC), and a
+game left paused ends after PAUSEMIN minutes, so nobody ties up a line.
+
+SETTINGS
+Sysops (or holders of CFGKEY) press S on the title screen for the
+settings screen: paddles, extra paddle score, speeds, paddle width and
+mode (STEP or GLIDE), auto launch, starting level choice, every power-up
+on or off, capsule chance and length, score table size, monthly table,
+theme (CLASSIC, NEON, EARTH, MONO), frame style, title text, and more.
+Changes take effect at once, for the next game, and are kept in
+DIALARK\DIALARK.CFG.  The same settings have defaults in CNF (DIALARK.MSG);
+USEFSD = NO makes the CNF values the only ones used.
+PLAYKEY limits who may play.  STARTSEL lets players start on a later
+level.  MAXMIN puts a time limit on games.
+
+YOUR OWN LEVELS
+C:\BBSV10\DIALARK\DIALARK.LVL holds the levels in plain text (the file
+explains the format).  Edit it, restart the BBS.  If anything in it is
+wrong, DIALARK uses its 16 built-in levels and the audit trail says
+"ARK DIALARK.LVL REFUSED" with the line number.  CUSTLV = NO always uses
+the built-in levels.  The installer never overwrites your DIALARK.LVL
+(the shipped one goes in DIALARK.LVL.NEW).
+
+HIGH SCORES
+All-time and this-month tables (each player's best), shown on the title
+screen and with H.  Kept in DIALARK\DIALARK.HSC; a damaged file is put
+aside as DIALARK.BAD and new tables start.  To clear the scores, delete
+DIALARK.HSC while the BBS is down.
+
+UPGRADING
+Run the new Setup.exe: it keeps your DIALARK.MSG option edits (merged
+into the new DIALARK.MSG, old one in DIALARK\BACKUP), your levels, your
+scores and your settings.
+
+UNINSTALL
+Run C:\BBSV10\DIALARK\DIALUNIN.EXE with the BBS shut down, and remove
+the Menu Tree page.  It asks before deleting scores and settings.
+
+TESTING
+Every build runs DIALARK\tests\run_tests.sh first and stops on any
+failure: a robot plays and clears every built-in level; 300 games with
+random keys and random settings (every option at its limits) check on
+every step that the ball stays in the field and out of the bricks and
+the paddle stays in bounds; every frame goes through a terminal
+emulator and must come out exactly as drawn, also when a slow line cuts
+frames short; nothing is ever written outside 80x24 or to the
+bottom-right cell; the options file, settings screen and versions are
+checked against each other.
+
+SOURCES
+- The Major BBS v10 module SDK and Developer's Guide (polling routines,
+  btuchi, btuoba, FSD, MSG options):
+  https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+- MBBSEmu (MSG option numbering, polling): https://github.com/mbbsemu/MBBSEmu
+- ECMA-48 / ANSI X3.64 escape sequences; IBM PC code page 437.
+- G. Marsaglia, "Xorshift RNGs", Journal of Statistical Software, 2003.
+
+CREDITS
+Game design: Marc (Dialsoft), from his RIP game for his other BBS.
+Code, builds and tests: Claude (Anthropic AI).
+Title, look and level designs are original to Dialsoft.
