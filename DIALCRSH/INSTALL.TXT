@@ -1,13 +1,11 @@
-DIALCRSH v1.3 - crash tracker for Worldgroup / MBBS v10
+DIALCRSH v1.1 - crash tracker for Worldgroup / MBBS v10
 =======================================================
-By Marc (Dialsoft) and Claude (Anthropic AI).
 
 Nothing to install. DIALCRSH.EXE is a single program that only uses
 files already built into Windows.
 
 Setup
-  Run DIALCRSH-vX.Y-Setup.exe, or copy DIALCRSH.EXE into C:\BBSV10\DIALCRSH\
-  (it creates DIALCRSH.DAT on first run)
+  Copy DIALCRSH.EXE into C:\BBSV10\DIALCRSH\ (it creates DIALCRSH.DAT on first run)
 
 Use
   Double-click DIALCRSH.EXE. It reads ..\GALEXCEP.OUT and ..\GALCAT.OUT
@@ -18,40 +16,11 @@ Files (all in C:\BBSV10\DIALCRSH)
   DIALCRSH.EXE   the program
   DIALCRSH.DAT   crash history (created and updated by the program)
   DIALCRSH.HTM   the report it writes
-  DIALCRSH_SUPPORT.TXT
-                 everything in one text file: send this to Claude for analysis
 
 Optional, from a command prompt
   DIALCRSH C:\oldlogs                  scan every *.OUT in a folder
   DIALCRSH /LIST                       print the summary only
   DIALCRSH /NOTE GALTCPIP.DLL "text"   note shown next to a culprit
-  DIALCRSH /SUPPORT file               other support file name
   DIALCRSH /NOOPEN                     don't open the browser (for nightly events)
 
 src\DIALCRSH.C is the source code, kept for the record.
-
-TESTING
-  Every build runs an automatic test suite first (tests/run_tests.sh) and
-  stops if anything fails. It checks the parsing and blame rules, runs the
-  real program on synthetic crash logs (tests/fixtures, no real caller
-  data), feeds it 250 damaged or hostile log files that must never crash
-  it, and checks versions, credits and installer rules. The tests run with
-  AddressSanitizer and UndefinedBehaviorSanitizer, which catch memory
-  errors.
-
-SOURCES
-  - MBBS v10 module SDK and Developer's Guide (TheMajorBBS on GitHub,
-    MBBS-v10-module-SDK). inc/GCOMM.H declares catastro(), the call
-    behind every GALCAT.OUT entry. inc/MAJORBBS.H declares shocst(), the
-    printf-style audit trail writer seen in many crash call chains.
-  - The crash dump layout is read from real GALEXCEP.OUT / GALCAT.OUT
-    files written by WGSERVER.EXE 10.00 and 10.33. It is not formally
-    documented.
-  - Microsoft Learn, EXCEPTION_RECORD structure (the address an access
-    violation tried to read or write), and the Win32 calls used.
-  - Fowler/Noll/Vo FNV-1a hash (IETF draft-eastlake-fnv), for crash ids.
-
-CREDITS
-  By Marc (Dialsoft) and Claude (Anthropic AI).
-  Design, testing on a live board and direction by Marc; code, tests and
-  analysis by Claude.
