@@ -5,7 +5,7 @@ Downloads for The Major BBS / Worldgroup **v10**. Every release offers a
 
 | Module | What it is | Latest | Download |
 |---|---|---|---|
-| [DIAL2FA](DIAL2FA/) | Two-factor (authenticator app) login with an ANSI QR setup screen | [v0.17](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/tag/DIAL2FA-v0.17) | [Setup.exe](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIAL2FA-v0.17/DIAL2FA-v0.17-Setup.exe) · [zip](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIAL2FA-v0.17/DIAL2FA-v0.17.zip) |
+| [DIAL2FA](DIAL2FA/) | Two-factor (authenticator app) login with an ANSI QR setup screen | [v0.18](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/tag/DIAL2FA-v0.18) | [Setup.exe](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIAL2FA-v0.18/DIAL2FA-v0.18-Setup.exe) · [zip](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIAL2FA-v0.18/DIAL2FA-v0.18.zip) |
 | [DIALCRSH](DIALCRSH/) | Crash tracker: reads the BBS crash logs and names the likely culprits | [v1.3](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/tag/DIALCRSH-v1.3) | [Setup.exe](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3-Setup.exe) · [zip](https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3.zip) |
 
 Each module folder here has its release notes and install guide.
