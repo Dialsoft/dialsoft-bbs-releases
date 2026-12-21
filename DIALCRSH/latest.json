@@ -3,7 +3,7 @@
   "description": "Crash tracker: reads the BBS crash logs and names the likely culprits",
   "version": "1.3",
   "tag": "DIALCRSH-v1.3",
-  "published": "",
+  "published": "2026-12-20",
   "setup": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3-Setup.exe",
   "setup_size": 210373,
   "zip": "https://github.com/Dialsoft/dialsoft-bbs-releases/releases/download/DIALCRSH-v1.3/DIALCRSH-v1.3.zip",
